@@ -1,0 +1,79 @@
+[
+  {
+    "name": "match",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 0,
+    "stdout": {
+      "version": "review.compare/v1",
+      "result": "match"
+    }
+  },
+  {
+    "name": "base-moved",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"cccccccccccccccccccccccccccccccccccccccc\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 0,
+    "stdout": {
+      "version": "review.compare/v1",
+      "result": "stale"
+    }
+  },
+  {
+    "name": "head-moved",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"current_head\":\"cccccccccccccccccccccccccccccccccccccccc\"}",
+    "exit": 0,
+    "stdout": {
+      "version": "review.compare/v1",
+      "result": "stale"
+    }
+  },
+  {
+    "name": "missing-pin",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":null,\"current_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 0,
+    "stdout": {
+      "version": "review.compare/v1",
+      "result": "unknown"
+    }
+  },
+  {
+    "name": "zero-pin",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"0000000000000000000000000000000000000000\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 0,
+    "stdout": {
+      "version": "review.compare/v1",
+      "result": "unknown"
+    }
+  },
+  {
+    "name": "wrong-version",
+    "stdin": "{\"version\":\"review.compare/v2\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 2,
+    "stdout": {
+      "error": "invalid_request"
+    }
+  },
+  {
+    "name": "extra-field",
+    "stdin": "{\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"extra\":true}",
+    "exit": 2,
+    "stdout": {
+      "error": "invalid_request"
+    }
+  },
+  {
+    "name": "duplicate-head",
+    "stdin": "{\"current_head\":\"cccccccccccccccccccccccccccccccccccccccc\",\"version\":\"review.compare/v1\",\"review_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"review_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"current_base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"current_head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+    "exit": 2,
+    "stdout": {
+      "error": "invalid_request"
+    }
+  },
+  {
+    "name": "not-json",
+    "stdin": "not-json",
+    "exit": 2,
+    "stdout": {
+      "error": "invalid_request"
+    }
+  }
+]

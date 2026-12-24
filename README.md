@@ -38,4 +38,27 @@ Output: `{"version":"review.compare/v1","result":"unknown"}`. Supply trusted
 40-digit nonzero hexadecimal commit IDs for the same PR. Either endpoint moving
 means `stale`; `match` never authorizes a merge. Invalid envelopes return
 `invalid_request` with exit 2. No network, credentials or persistent state required.
-Test with `python3 -B -S -m unittest`.
+Test with `python3 -B -S -m unittest`. All five keys are required exactly once.
+A present but invalid ID gives `unknown`; duplicate keys are invalid requests.
+In `--describe`, `responses` is keyed by exit code; the `result` array lists
+alternatives, not an array returned by the comparison.
+
+### Switch or roll back a host
+
+```sh
+python3 -B -S test_replay.py
+python3 -B -S test_replay.py -- /absolute/path/to/local-adapter
+```
+
+Use only a trusted offline adapter in a network-disabled environment. The runner
+is not a sandbox. Pass the raw `stdin` strings in `review_cases.json` unchanged;
+parsing and re-encoding them could hide duplicate keys. Each case runs forward
+and in reverse suite order, in a fresh process with an empty environment and
+working directory. Require the expected JSON object and exit code, empty stderr
+and no files left in that directory. No PR lookup or identity check is included.
+
+Before switching, record both host and adapter versions, fixture revision,
+results and unsupported capabilities. If the host cannot preserve raw input,
+exit codes or offline execution, stop. Do not substitute a cloud call. To roll
+back, select the previous verified command and replay again. No session state
+needs migrating. A passing CLI run is not evidence of host adapter parity.
